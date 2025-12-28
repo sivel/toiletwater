@@ -22,7 +22,7 @@ def from_ini(o):
         raise AnsibleFilterError('from_ini requires a string, got %s' % type(o))
     parser = configparser.RawConfigParser()
     parser.optionxform = partial(to_text, errors='surrogate_or_strict')
-    parser.readfp(StringIO(o))
+    parser.read_file(StringIO(o))
     d = dict(parser._sections)
     for k in d:
         d[k] = dict(d[k])
